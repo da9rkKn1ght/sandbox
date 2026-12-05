@@ -44,7 +44,7 @@ jobs:
 
       - name: Build builder stage
         run: |
-          docker build \
+          DOCKER_BUILDKIT=1 docker build \
             --target builder \
             -t sandbox-backend-builder:ci \
             -f src/backend/Dockerfile .

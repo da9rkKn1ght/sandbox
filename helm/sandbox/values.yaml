@@ -25,3 +25,12 @@ frontend:
     limits:
       cpu: "500m"
       memory: "512Mi"
+
+postgres:
+  image: postgres:15-alpine
+  storage:
+    storageClassName: yc-network-hdd
+    size: 5Gi
+  database: postgres
+  username: postgres
+  secretName: sandbox-postgres
