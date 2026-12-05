@@ -25,11 +25,14 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Validate image version
+      - name: Prepare image version
+        id: version
         env:
-          VERSION: ${{ inputs.version }}
+          INPUT_VERSION: ${{ inputs.version }}
         run: |
           set -euo pipefail
+
+          VERSION="$INPUT_VERSION"
 
           if [[ ! "$VERSION" =~ ^[A-Za-z0-9_][A-Za-z0-9_.-]{0,127}$ ]]; then
             echo "Invalid Docker image tag: $VERSION"
@@ -37,6 +40,7 @@ jobs:
           fi
 
           echo "Deploying version: $VERSION"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
 
       - name: Install Yandex Cloud CLI
         run: |
@@ -98,7 +102,7 @@ jobs:
 
       - name: Deploy application
         env:
-          VERSION: ${{ inputs.version }}
+          VERSION: ${{ steps.version.outputs.version }}
         run: |
           set -euo pipefail
 
